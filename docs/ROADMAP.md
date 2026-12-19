@@ -8,7 +8,7 @@
 
 - Созданы solution и проекты App/Core/Mcp/Tests.
 - Подготовлены тёмный интерфейс, клиент MCP Streamable HTTP, JSON/SSE, allowlist и mock unit-тесты.
-- Windows workflow выполнил restore, Release build, unit-тесты и self-contained публикацию; ZIP artifact загружен ([запуск 50480979138](https://github.com/1YAZVA/Ue5/actions/runs/50480979138)).
+- Windows workflow выполнил restore, Release build, unit-тесты, smoke-проверку запуска WPF-процесса и self-contained публикацию; ZIP artifact загружен ([последний запуск 50486635832](https://github.com/1YAZVA/Ue5/actions/runs/50486635832)).
 - Локальная среда агента не содержит .NET SDK, поэтому локальные `dotnet` команды не запускались.
 - Подключение нового приложения к настоящему UE/MCP не выполнялось и должно быть проверено пользователем на Windows.
 
