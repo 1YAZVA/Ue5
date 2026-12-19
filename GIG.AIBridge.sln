@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GIG.AIBridge.App", "src\GIG.AIBridge.App\GIG.AIBridge.App.csproj", "{2517DF39-96E9-41CF-9099-519DBCD14B8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GIG.AIBridge.Core", "src\GIG.AIBridge.Core\GIG.AIBridge.Core.csproj", "{5A9A4E98-39AE-4AD2-81C5-DA3910718A65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GIG.AIBridge.Mcp", "src\GIG.AIBridge.Mcp\GIG.AIBridge.Mcp.csproj", "{D1357911-310F-4CE0-B540-DF6AE2E37E63}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GIG.AIBridge.Tests", "tests\GIG.AIBridge.Tests\GIG.AIBridge.Tests.csproj", "{AA18F539-01C8-4F98-B648-459D6152E47F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2517DF39-96E9-41CF-9099-519DBCD14B8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2517DF39-96E9-41CF-9099-519DBCD14B8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2517DF39-96E9-41CF-9099-519DBCD14B8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2517DF39-96E9-41CF-9099-519DBCD14B8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A9A4E98-39AE-4AD2-81C5-DA3910718A65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A9A4E98-39AE-4AD2-81C5-DA3910718A65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A9A4E98-39AE-4AD2-81C5-DA3910718A65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A9A4E98-39AE-4AD2-81C5-DA3910718A65}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D1357911-310F-4CE0-B540-DF6AE2E37E63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1357911-310F-4CE0-B540-DF6AE2E37E63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1357911-310F-4CE0-B540-DF6AE2E37E63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1357911-310F-4CE0-B540-DF6AE2E37E63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA18F539-01C8-4F98-B648-459D6152E47F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA18F539-01C8-4F98-B648-459D6152E47F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA18F539-01C8-4F98-B648-459D6152E47F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA18F539-01C8-4F98-B648-459D6152E47F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
