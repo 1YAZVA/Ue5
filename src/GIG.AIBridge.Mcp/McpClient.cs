@@ -11,7 +11,7 @@ public sealed class McpRemoteException(int code, string message, JsonElement? da
     : Exception($"Ошибка JSON-RPC {code}: {message}")
 {
     public int Code { get; } = code;
-    public JsonElement? Data { get; } = data;
+    public JsonElement? ErrorData { get; } = data;
 }
 
 public sealed record McpInitializeInfo(string ProtocolVersion, string ServerName, string ServerVersion,
