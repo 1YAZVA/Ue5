@@ -1,0 +1,43 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+      - name: Установить .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore GIG.AIBridge.sln
+      - name: Сборка Release
+        run: dotnet build GIG.AIBridge.sln --configuration Release --no-restore
+      - name: Unit-тесты
+        run: dotnet test GIG.AIBridge.sln --configuration Release --no-build --logger "console;verbosity=normal"
+      - name: Восстановить runtime-пакеты win-x64 для публикации
+        run: dotnet restore src/GIG.AIBridge.App/GIG.AIBridge.App.csproj --runtime win-x64
+      - name: Публикация self-contained win-x64
+        run: dotnet publish src/GIG.AIBridge.App/GIG.AIBridge.App.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore -p:PublishSingleFile=false -p:DebugType=None -p:DebugSymbols=false --output artifacts/publish
+      - name: Упаковать ZIP
+        shell: pwsh
+        run: Compress-Archive -Path "artifacts/publish/*" -DestinationPath "artifacts/GIG-AI-Bridge-v0.1.0-win-x64.zip" -Force
+      - name: Загрузить артефакт сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: GIG-AI-Bridge-v0.1.0-win-x64
+          path: artifacts/GIG-AI-Bridge-v0.1.0-win-x64.zip
+          if-no-files-found: error
+          retention-days: 14
