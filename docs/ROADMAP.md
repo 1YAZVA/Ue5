@@ -4,13 +4,13 @@
 
 Структура репозитория и доступ к GitHub проверены; базовые документы и fixture добавлены. PR первого этапа впоследствии объединён в `main`.
 
-## Этап 2 — WPF/MCP прототип 0.1.0: код подготовлен, требуется Windows CI и проверка
+## Этап 2 — WPF/MCP прототип 0.1.0: код и Windows CI выполнены; интеграционная проверка UE ожидается
 
 - Созданы solution и проекты App/Core/Mcp/Tests.
-- Подготовлены тёмный интерфейс, клиент MCP Streamable HTTP, JSON/SSE, allowlist и тесты.
-- Добавлен Windows workflow для restore/build/test/self-contained ZIP.
-- Среда разработки этого изменения не содержит .NET SDK/Windows, поэтому локальная сборка/тестирование не подтверждены.
-- Нужна проверка GitHub Actions и запуск на Windows рядом с настоящими UE/MCP.
+- Подготовлены тёмный интерфейс, клиент MCP Streamable HTTP, JSON/SSE, allowlist и mock unit-тесты.
+- Windows workflow выполнил restore, Release build, unit-тесты и self-contained публикацию; ZIP artifact загружен ([запуск 50480979138](https://github.com/1YAZVA/Ue5/actions/runs/50480979138)).
+- Локальная среда агента не содержит .NET SDK, поэтому локальные `dotnet` команды не запускались.
+- Подключение нового приложения к настоящему UE/MCP не выполнялось и должно быть проверено пользователем на Windows.
 
 ## Этап 3 — надёжность протокола и согласование сервера
 

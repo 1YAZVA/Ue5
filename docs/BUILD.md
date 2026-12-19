@@ -22,4 +22,6 @@ dotnet publish src/GIG.AIBridge.App/GIG.AIBridge.App.csproj -c Release -r win-x6
 
 Workflow `.github/workflows/build.yml` запускается вручную через `workflow_dispatch`, на PR в `main` и push в `main`. Он использует Windows runner, .NET 8, выполняет restore/build/test, публикует self-contained `win-x64` и загружает ZIP как artifact `GIG-AI-Bridge-v0.1.0-win-x64` (retention 14 дней).
 
-Workflow имеет `contents: read`; для PR не получает write permissions и не публикует Releases. Он не использует секреты. Реальный результат появится только после успешного запуска Actions на GitHub. В среде разработки .NET SDK не обнаружен, поэтому сборка локально не запускалась.
+Первый полный запуск успешно завершился: [Actions run 50480979138](https://github.com/1YAZVA/Ue5/actions/runs/50480979138). Restore, Release build, unit-тесты, publish и upload artifact прошли. Сформирован ZIP размером около 72 MB, доступный до 2 января 2027 года.
+
+Workflow имеет `contents: read`; для PR не получает write permissions и не публикует Releases. Он не использует секреты. В среде разработки .NET SDK не обнаружен, поэтому локальные `dotnet` команды не запускались.
