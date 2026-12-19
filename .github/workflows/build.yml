@@ -31,6 +31,15 @@ jobs:
         run: dotnet restore src/GIG.AIBridge.App/GIG.AIBridge.App.csproj --runtime win-x64
       - name: Публикация self-contained win-x64
         run: dotnet publish src/GIG.AIBridge.App/GIG.AIBridge.App.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore -p:PublishSingleFile=false -p:DebugType=None -p:DebugSymbols=false --output artifacts/publish
+      - name: Проверить запуск приложения
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD.Path "artifacts/publish/GIG.AIBridge.App.exe"
+          $p = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru
+          Start-Sleep -Seconds 5
+          $p.Refresh()
+          if ($p.HasExited) { throw "WPF app exited during startup (exit code $($p.ExitCode))." }
+          Stop-Process -Id $p.Id -Force
       - name: Упаковать ZIP
         shell: pwsh
         run: Compress-Archive -Path "artifacts/publish/*" -DestinationPath "artifacts/GIG-AI-Bridge-v0.1.0-win-x64.zip" -Force
